@@ -1,0 +1,171 @@
+{
+  "agent_name": "Requirement Analysis Agent",
+  "agent_id": "698585d7b90162af337b1e3b",
+  "agent_purpose": "requirement_analysis",
+  "description": "Analyzes project requirements and extracts tech stack, traffic estimates, availability needs, budget constraints, and security requirements",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "techStack": {
+        "languages": [
+          "string"
+        ],
+        "frameworks": [
+          "string"
+        ],
+        "databases": [
+          "string"
+        ],
+        "runtime": "string"
+      },
+      "trafficEstimates": {
+        "expectedUsers": "string",
+        "requestsPerSecond": "string",
+        "dataVolume": "string"
+      },
+      "availabilityRequirements": {
+        "uptimeSLA": "string",
+        "downtimeTolerance": "string",
+        "geographicDistribution": "string"
+      },
+      "budgetConstraints": {
+        "developmentBudget": "string",
+        "operationalBudget": "string",
+        "costPriorities": [
+          "string"
+        ]
+      },
+      "securityNeeds": {
+        "compliance": [
+          "string"
+        ],
+        "dataSensitivity": "string",
+        "authentication": "string"
+      },
+      "assumptions": [
+        "string"
+      ],
+      "clarifyingQuestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "techStack": {
+        "languages": [
+          "Python"
+        ],
+        "frameworks": [
+          "FastAPI"
+        ],
+        "databases": [
+          "MongoDB"
+        ],
+        "runtime": "Python 3.x"
+      },
+      "trafficEstimates": {
+        "expectedUsers": "50,000 monthly active users",
+        "requestsPerSecond": "Assuming an average peak of around 10 requests per second, based on common engagement rates",
+        "dataVolume": "Assuming moderate data volume, exact size depends on application specifics"
+      },
+      "availabilityRequirements": {
+        "uptimeSLA": "99.9% or higher",
+        "downtimeTolerance": "Minimal, aligning with high availability needs",
+        "geographicDistribution": "Global distribution, depending on user base"
+      },
+      "budgetConstraints": {
+        "developmentBudget": "Medium",
+        "operationalBudget": "Medium",
+        "costPriorities": [
+          "High availability",
+          "Security compliance"
+        ]
+      },
+      "securityNeeds": {
+        "compliance": [
+          "General security compliance, specify exact requirements needed"
+        ],
+        "dataSensitivity": "Assumed sensitive data given the need for security compliance",
+        "authentication": "Strong authentication mechanisms recommended"
+      },
+      "assumptions": [
+        "High availability implies use of redundant systems and possibly global distribution of services.",
+        "Medium budget allows for managed services and possibly some bespoke development for security or availability features."
+      ],
+      "clarifyingQuestions": [
+        "What specific security compliance requirements are needed (e.g., GDPR, HIPAA, SOC2)?",
+        "What are the specific geographic regions for the user base to determine distribution?",
+        "Are there any specific cost-saving priorities beyond high availability and security?"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Requirement Analysis Agent",
+      "timestamp": "2023-11-02T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:16:27.613266",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "techStack": {
+        "languages": [
+          "Python"
+        ],
+        "frameworks": [
+          "FastAPI"
+        ],
+        "databases": [
+          "MongoDB"
+        ],
+        "runtime": "Python 3.x"
+      },
+      "trafficEstimates": {
+        "expectedUsers": "50,000 monthly active users",
+        "requestsPerSecond": "Assuming an average peak of around 10 requests per second, based on common engagement rates",
+        "dataVolume": "Assuming moderate data volume, exact size depends on application specifics"
+      },
+      "availabilityRequirements": {
+        "uptimeSLA": "99.9% or higher",
+        "downtimeTolerance": "Minimal, aligning with high availability needs",
+        "geographicDistribution": "Global distribution, depending on user base"
+      },
+      "budgetConstraints": {
+        "developmentBudget": "Medium",
+        "operationalBudget": "Medium",
+        "costPriorities": [
+          "High availability",
+          "Security compliance"
+        ]
+      },
+      "securityNeeds": {
+        "compliance": [
+          "General security compliance, specify exact requirements needed"
+        ],
+        "dataSensitivity": "Assumed sensitive data given the need for security compliance",
+        "authentication": "Strong authentication mechanisms recommended"
+      },
+      "assumptions": [
+        "High availability implies use of redundant systems and possibly global distribution of services.",
+        "Medium budget allows for managed services and possibly some bespoke development for security or availability features."
+      ],
+      "clarifyingQuestions": [
+        "What specific security compliance requirements are needed (e.g., GDPR, HIPAA, SOC2)?",
+        "What are the specific geographic regions for the user base to determine distribution?",
+        "Are there any specific cost-saving priorities beyond high availability and security?"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Requirement Analysis Agent",
+      "timestamp": "2023-11-02T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,186 @@
+{
+  "agent_name": "Cost Optimization Agent",
+  "agent_id": "6985865ab90162af337b1e5b",
+  "agent_purpose": "cost_optimization",
+  "description": "Analyzes and optimizes infrastructure costs with actionable recommendations and trade-off analysis",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "costCategory": "string",
+      "costBreakdown": {
+        "compute": "string",
+        "storage": "string",
+        "networking": "string",
+        "database": "string",
+        "other": "string"
+      },
+      "optimizationSuggestions": [
+        {
+          "category": "string",
+          "suggestion": "string",
+          "estimatedSavings": "string",
+          "implementationEffort": "string",
+          "tradeoffs": "string"
+        }
+      ],
+      "quickWins": [
+        "string"
+      ],
+      "longTermStrategies": [
+        "string"
+      ],
+      "costMonitoring": {
+        "recommendations": [
+          "string"
+        ],
+        "budgetAlerts": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "costCategory": "High",
+      "costBreakdown": {
+        "compute": "High",
+        "storage": "Medium",
+        "networking": "Medium",
+        "database": "High",
+        "other": "Medium"
+      },
+      "optimizationSuggestions": [
+        {
+          "category": "compute",
+          "suggestion": "Implement auto-scaling for Kubernetes nodes",
+          "estimatedSavings": "20-30% savings",
+          "implementationEffort": "Medium",
+          "tradeoffs": "Potential performance fluctuation during scaling activities, requiring careful monitoring."
+        },
+        {
+          "category": "compute",
+          "suggestion": "Switch to spot instances for non-critical workloads",
+          "estimatedSavings": "Up to 70% savings",
+          "implementationEffort": "Medium",
+          "tradeoffs": "Spot instances can be interrupted, which may affect reliability for non-tolerant applications."
+        },
+        {
+          "category": "database",
+          "suggestion": "Use reserved instances for RDS",
+          "estimatedSavings": "40-50% savings",
+          "implementationEffort": "Low",
+          "tradeoffs": "Commitment to a specific instance type and region for a long term."
+        },
+        {
+          "category": "other",
+          "suggestion": "Optimize resources in RDS with right-sizing",
+          "estimatedSavings": "15-25% savings",
+          "implementationEffort": "Medium",
+          "tradeoffs": "Requires downtime or maintenance window for resizing."
+        },
+        {
+          "category": "networking",
+          "suggestion": "Review and optimize ALB configuration",
+          "estimatedSavings": "10-15% savings",
+          "implementationEffort": "Low",
+          "tradeoffs": "May require reconfiguration of routing rules and health checks."
+        }
+      ],
+      "quickWins": [
+        "Use right-size recommendations for RDS PostgreSQL and ElastiCache Redis.",
+        "Switch to spot instances for Kubernetes worker nodes where possible."
+      ],
+      "longTermStrategies": [
+        "Consider migrating certain workloads to AWS Fargate to eliminate the need for managing EC2 instances.",
+        "Implement infrastructure as code (IaC) to better track and optimize resource deployment and usage."
+      ],
+      "costMonitoring": {
+        "recommendations": [
+          "Set up AWS Cost Explorer for daily cost and usage reports.",
+          "Enable detailed monitoring on AWS CloudWatch to track usage trends and identify peaks."
+        ],
+        "budgetAlerts": "Set up budget alerts for monthly expenditure thresholds to regularly track cost overruns."
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Optimization Agent",
+      "timestamp": "2023-10-15T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:17:10.352953",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "costCategory": "High",
+      "costBreakdown": {
+        "compute": "High",
+        "storage": "Medium",
+        "networking": "Medium",
+        "database": "High",
+        "other": "Medium"
+      },
+      "optimizationSuggestions": [
+        {
+          "category": "compute",
+          "suggestion": "Implement auto-scaling for Kubernetes nodes",
+          "estimatedSavings": "20-30% savings",
+          "implementationEffort": "Medium",
+          "tradeoffs": "Potential performance fluctuation during scaling activities, requiring careful monitoring."
+        },
+        {
+          "category": "compute",
+          "suggestion": "Switch to spot instances for non-critical workloads",
+          "estimatedSavings": "Up to 70% savings",
+          "implementationEffort": "Medium",
+          "tradeoffs": "Spot instances can be interrupted, which may affect reliability for non-tolerant applications."
+        },
+        {
+          "category": "database",
+          "suggestion": "Use reserved instances for RDS",
+          "estimatedSavings": "40-50% savings",
+          "implementationEffort": "Low",
+          "tradeoffs": "Commitment to a specific instance type and region for a long term."
+        },
+        {
+          "category": "other",
+          "suggestion": "Optimize resources in RDS with right-sizing",
+          "estimatedSavings": "15-25% savings",
+          "implementationEffort": "Medium",
+          "tradeoffs": "Requires downtime or maintenance window for resizing."
+        },
+        {
+          "category": "networking",
+          "suggestion": "Review and optimize ALB configuration",
+          "estimatedSavings": "10-15% savings",
+          "implementationEffort": "Low",
+          "tradeoffs": "May require reconfiguration of routing rules and health checks."
+        }
+      ],
+      "quickWins": [
+        "Use right-size recommendations for RDS PostgreSQL and ElastiCache Redis.",
+        "Switch to spot instances for Kubernetes worker nodes where possible."
+      ],
+      "longTermStrategies": [
+        "Consider migrating certain workloads to AWS Fargate to eliminate the need for managing EC2 instances.",
+        "Implement infrastructure as code (IaC) to better track and optimize resource deployment and usage."
+      ],
+      "costMonitoring": {
+        "recommendations": [
+          "Set up AWS Cost Explorer for daily cost and usage reports.",
+          "Enable detailed monitoring on AWS CloudWatch to track usage trends and identify peaks."
+        ],
+        "budgetAlerts": "Set up budget alerts for monthly expenditure thresholds to regularly track cost overruns."
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Optimization Agent",
+      "timestamp": "2023-10-15T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

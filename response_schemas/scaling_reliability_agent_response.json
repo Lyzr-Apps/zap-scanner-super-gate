@@ -1,0 +1,167 @@
+{
+  "agent_name": "Scaling & Reliability Agent",
+  "agent_id": "69858642b90162af337b1e55",
+  "agent_purpose": "scaling_reliability",
+  "description": "Designs scaling and high availability strategies with specific configurations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "scalingStrategy": {
+        "type": "string",
+        "reasoning": "string",
+        "implementation": "string"
+      },
+      "autoScaling": {
+        "enabled": "boolean",
+        "metrics": [
+          "string"
+        ],
+        "scaleUpThreshold": "string",
+        "scaleDownThreshold": "string",
+        "minInstances": "number",
+        "maxInstances": "number",
+        "cooldownPeriod": "string"
+      },
+      "healthChecks": {
+        "livenessProbe": {
+          "endpoint": "string",
+          "interval": "string",
+          "timeout": "string",
+          "failureThreshold": "number"
+        },
+        "readinessProbe": {
+          "endpoint": "string",
+          "interval": "string",
+          "timeout": "string",
+          "failureThreshold": "number"
+        }
+      },
+      "highAvailability": {
+        "multiAZ": "boolean",
+        "replicaCount": "number",
+        "failoverStrategy": "string",
+        "dataReplication": "string"
+      },
+      "recoveryStrategy": {
+        "backupFrequency": "string",
+        "retentionPeriod": "string",
+        "rto": "string",
+        "rpo": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "scalingStrategy": {
+        "type": "hybrid",
+        "reasoning": "A hybrid scaling approach allows for efficient handling of both predictable loads and unpredictable spikes. Vertical scaling ensures that each instance can handle more load during peak times, while horizontal scaling allows adding more instances during extreme demand increases.",
+        "implementation": "Deploy application instances on a container orchestration platform like Kubernetes, which allows seamless horizontal scaling by adding more pods. For vertical scaling, choose instances with higher compute power during peak seasons."
+      },
+      "autoScaling": {
+        "enabled": true,
+        "metrics": [
+          "CPUUtilization",
+          "RequestCount",
+          "CustomMetricsPurchaseTransactions"
+        ],
+        "scaleUpThreshold": "CPU > 70% or 150 Requests per second",
+        "scaleDownThreshold": "CPU < 30% for 15 minutes",
+        "minInstances": 3,
+        "maxInstances": 50,
+        "cooldownPeriod": "300s"
+      },
+      "healthChecks": {
+        "livenessProbe": {
+          "endpoint": "/health",
+          "interval": "30s",
+          "timeout": "5s",
+          "failureThreshold": 3
+        },
+        "readinessProbe": {
+          "endpoint": "/ready",
+          "interval": "30s",
+          "timeout": "5s",
+          "failureThreshold": 3
+        }
+      },
+      "highAvailability": {
+        "multiAZ": true,
+        "replicaCount": 3,
+        "failoverStrategy": "Active/Passive with automated failover",
+        "dataReplication": "Synchronous replication across AZs"
+      },
+      "recoveryStrategy": {
+        "backupFrequency": "Daily",
+        "retentionPeriod": "30 days",
+        "rto": "1 hour",
+        "rpo": "15 minutes"
+      }
+    },
+    "metadata": {
+      "agent_name": "Scaling & Reliability Agent",
+      "timestamp": "2023-10-04T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:17:02.353209",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "scalingStrategy": {
+        "type": "hybrid",
+        "reasoning": "A hybrid scaling approach allows for efficient handling of both predictable loads and unpredictable spikes. Vertical scaling ensures that each instance can handle more load during peak times, while horizontal scaling allows adding more instances during extreme demand increases.",
+        "implementation": "Deploy application instances on a container orchestration platform like Kubernetes, which allows seamless horizontal scaling by adding more pods. For vertical scaling, choose instances with higher compute power during peak seasons."
+      },
+      "autoScaling": {
+        "enabled": true,
+        "metrics": [
+          "CPUUtilization",
+          "RequestCount",
+          "CustomMetricsPurchaseTransactions"
+        ],
+        "scaleUpThreshold": "CPU > 70% or 150 Requests per second",
+        "scaleDownThreshold": "CPU < 30% for 15 minutes",
+        "minInstances": 3,
+        "maxInstances": 50,
+        "cooldownPeriod": "300s"
+      },
+      "healthChecks": {
+        "livenessProbe": {
+          "endpoint": "/health",
+          "interval": "30s",
+          "timeout": "5s",
+          "failureThreshold": 3
+        },
+        "readinessProbe": {
+          "endpoint": "/ready",
+          "interval": "30s",
+          "timeout": "5s",
+          "failureThreshold": 3
+        }
+      },
+      "highAvailability": {
+        "multiAZ": true,
+        "replicaCount": 3,
+        "failoverStrategy": "Active/Passive with automated failover",
+        "dataReplication": "Synchronous replication across AZs"
+      },
+      "recoveryStrategy": {
+        "backupFrequency": "Daily",
+        "retentionPeriod": "30 days",
+        "rto": "1 hour",
+        "rpo": "15 minutes"
+      }
+    },
+    "metadata": {
+      "agent_name": "Scaling & Reliability Agent",
+      "timestamp": "2023-10-04T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

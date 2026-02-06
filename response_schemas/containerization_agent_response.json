@@ -1,0 +1,111 @@
+{
+  "agent_name": "Containerization Agent",
+  "agent_id": "6985860cb90162af337b1e46",
+  "agent_purpose": "containerization",
+  "description": "Generates production-ready Docker configurations with security and optimization best practices",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dockerfile": {
+        "content": "string",
+        "baseImage": "string",
+        "buildStrategy": "string",
+        "securityFeatures": [
+          "string"
+        ],
+        "optimizations": [
+          "string"
+        ]
+      },
+      "dockerignore": {
+        "content": "string",
+        "explanation": "string"
+      },
+      "buildInstructions": {
+        "buildCommand": "string",
+        "runCommand": "string",
+        "notes": [
+          "string"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dockerfile": {
+        "content": "# Use a Node.js slim base image for optimal size during the build stage\nFROM node:16-slim AS builder\n\n# Set working directory\nWORKDIR /app\n\n# Copy package.json and package-lock.json to leverage Docker cache\nCOPY package.json package-lock.json ./\n\n# Install dependencies\nRUN npm ci\n\n# Copy the rest of the application source code\nCOPY . .\n\n# Build the application\nRUN npm run build\n\n# Use a lightweight base image for production\nFROM node:16-slim AS runner\n\n# Set working directory\nWORKDIR /app\n\n# Copy only the necessary files from the builder stage\nCOPY --from=builder /app/next.config.js ./\nCOPY --from=builder /app/public ./public\nCOPY --from=builder /app/.next ./.next\nCOPY --from=builder /app/node_modules ./node_modules\n\n# Use a non-root user for security reasons\nRUN useradd -m nextuser\nUSER nextuser\n\n# Expose the application port\nEXPOSE 3000\n\n# Health check to ensure container is healthy\nHEALTHCHECK CMD curl --fail http://localhost:3000/ || exit 1\n\n# Start the application\nCMD [\"node_modules/.bin/next\", \"start\"]",
+        "baseImage": "node:16-slim",
+        "buildStrategy": "Multi-stage build for optimizing image size and performance",
+        "securityFeatures": [
+          "Non-root user for running the application",
+          "Health check endpoint to monitor application health"
+        ],
+        "optimizations": [
+          "Using slim base images",
+          "Layer caching ensured by separately copying package.json first",
+          "Multi-stage builds for separating build and runtime environments"
+        ]
+      },
+      "dockerignore": {
+        "content": "node_modules\n/build\n/.next\n.DS_Store\n.git\n.gitignore\nnpm-debug.log\nlogs\n*.test.js\n*.spec.js\ncoverage\n*.temp\n*.tmp",
+        "explanation": "The .dockerignore file is configured to prevent unnecessary files from being sent to the Docker context. It excludes dependencies, build artifacts, version control directories, temporary files, and test files to optimize the build efficiency."
+      },
+      "buildInstructions": {
+        "buildCommand": "docker build -t my-nextjs-app .",
+        "runCommand": "docker run -p 3000:3000 my-nextjs-app",
+        "notes": [
+          "Ensure to run the build command from the root of your Next.js project.",
+          "The application will be accessible on port 3000 after running the container."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Containerization Agent",
+      "timestamp": "2023-10-09T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:16:47.515021",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dockerfile": {
+        "content": "# Use a Node.js slim base image for optimal size during the build stage\nFROM node:16-slim AS builder\n\n# Set working directory\nWORKDIR /app\n\n# Copy package.json and package-lock.json to leverage Docker cache\nCOPY package.json package-lock.json ./\n\n# Install dependencies\nRUN npm ci\n\n# Copy the rest of the application source code\nCOPY . .\n\n# Build the application\nRUN npm run build\n\n# Use a lightweight base image for production\nFROM node:16-slim AS runner\n\n# Set working directory\nWORKDIR /app\n\n# Copy only the necessary files from the builder stage\nCOPY --from=builder /app/next.config.js ./\nCOPY --from=builder /app/public ./public\nCOPY --from=builder /app/.next ./.next\nCOPY --from=builder /app/node_modules ./node_modules\n\n# Use a non-root user for security reasons\nRUN useradd -m nextuser\nUSER nextuser\n\n# Expose the application port\nEXPOSE 3000\n\n# Health check to ensure container is healthy\nHEALTHCHECK CMD curl --fail http://localhost:3000/ || exit 1\n\n# Start the application\nCMD [\"node_modules/.bin/next\", \"start\"]",
+        "baseImage": "node:16-slim",
+        "buildStrategy": "Multi-stage build for optimizing image size and performance",
+        "securityFeatures": [
+          "Non-root user for running the application",
+          "Health check endpoint to monitor application health"
+        ],
+        "optimizations": [
+          "Using slim base images",
+          "Layer caching ensured by separately copying package.json first",
+          "Multi-stage builds for separating build and runtime environments"
+        ]
+      },
+      "dockerignore": {
+        "content": "node_modules\n/build\n/.next\n.DS_Store\n.git\n.gitignore\nnpm-debug.log\nlogs\n*.test.js\n*.spec.js\ncoverage\n*.temp\n*.tmp",
+        "explanation": "The .dockerignore file is configured to prevent unnecessary files from being sent to the Docker context. It excludes dependencies, build artifacts, version control directories, temporary files, and test files to optimize the build efficiency."
+      },
+      "buildInstructions": {
+        "buildCommand": "docker build -t my-nextjs-app .",
+        "runCommand": "docker run -p 3000:3000 my-nextjs-app",
+        "notes": [
+          "Ensure to run the build command from the root of your Next.js project.",
+          "The application will be accessible on port 3000 after running the container."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Containerization Agent",
+      "timestamp": "2023-10-09T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

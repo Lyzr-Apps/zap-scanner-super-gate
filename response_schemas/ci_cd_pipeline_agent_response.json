@@ -1,0 +1,123 @@
+{
+  "agent_name": "CI/CD Pipeline Agent",
+  "agent_id": "69858626e17e33c11eed199c",
+  "agent_purpose": "cicd_pipeline",
+  "description": "Generates production-ready GitHub Actions CI/CD workflow configurations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "githubActionsYaml": {
+        "content": "string",
+        "filename": "string",
+        "triggers": [
+          "string"
+        ],
+        "jobs": [
+          "string"
+        ]
+      },
+      "secrets": {
+        "required": [
+          "string"
+        ],
+        "instructions": "string"
+      },
+      "environmentVariables": {
+        "required": [
+          "any"
+        ],
+        "instructions": "string"
+      },
+      "additionalFiles": [
+        "any"
+      ],
+      "setupInstructions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "githubActionsYaml": {
+        "content": "name: CI/CD Pipeline\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n  workflow_dispatch:\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout Code\n      uses: actions/checkout@v2\n\n    - name: Set up Python\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.x\n\n    - name: Cache dependencies\n      uses: actions/cache@v2\n      with:\n        path: ~/.cache/pip\n        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}\n        restore-keys: |\n          ${{ runner.os }}-pip-\n\n    - name: Install dependencies\n      run: pip install -r requirements.txt\n\n    - name: Run Tests\n      run: |\n        pytest\n\n    - name: Lint with flake8\n      run: |\n        flake8 .\n\n    - name: Build Docker image\n      run: |\n        docker build -t ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }} .\n\n    - name: Log in to Docker Hub\n      uses: docker/login-action@v1\n      with:\n        username: ${{ secrets.DOCKER_USERNAME }}\n        password: ${{ secrets.DOCKER_PASSWORD }}\n\n    - name: Push Docker image\n      run: |\n        docker push ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }}\n\n  deploy:\n    runs-on: ubuntu-latest\n    needs: build\n\n    steps:\n    - name: Checkout Code\n      uses: actions/checkout@v2\n\n    - name: Deploy to Cloud\n      env:\n        IMAGE_TAG: ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }}\n      run: |\n        # Add your cloud deployment command here\n        # Example: aws ecs update-service --cluster cluster-name --service service-name --force-new-deployment\n",
+        "filename": ".github/workflows/ci-cd.yml",
+        "triggers": [
+          "push",
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "jobs": [
+          "build",
+          "deploy"
+        ]
+      },
+      "secrets": {
+        "required": [
+          "DOCKER_USERNAME",
+          "DOCKER_PASSWORD"
+        ],
+        "instructions": "Add the required secrets (DOCKER_USERNAME, DOCKER_PASSWORD) to your GitHub repository by navigating to Settings > Secrets and Variables > Actions."
+      },
+      "environmentVariables": {
+        "required": [],
+        "instructions": "No additional environment variables are required for this setup, but ensure your cloud provider's CLI is configured properly in your deployment steps."
+      },
+      "additionalFiles": [],
+      "setupInstructions": [
+        "Ensure that the Docker daemon is running and accessible from GitHub Actions.",
+        "Replace '# Add your cloud deployment command here' with your specific cloud service deployment command."
+      ]
+    },
+    "metadata": {
+      "agent_name": "CI/CD Pipeline Agent",
+      "timestamp": "2023-10-19T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:16:55.678164",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "githubActionsYaml": {
+        "content": "name: CI/CD Pipeline\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n  workflow_dispatch:\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout Code\n      uses: actions/checkout@v2\n\n    - name: Set up Python\n      uses: actions/setup-python@v2\n      with:\n        python-version: 3.x\n\n    - name: Cache dependencies\n      uses: actions/cache@v2\n      with:\n        path: ~/.cache/pip\n        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}\n        restore-keys: |\n          ${{ runner.os }}-pip-\n\n    - name: Install dependencies\n      run: pip install -r requirements.txt\n\n    - name: Run Tests\n      run: |\n        pytest\n\n    - name: Lint with flake8\n      run: |\n        flake8 .\n\n    - name: Build Docker image\n      run: |\n        docker build -t ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }} .\n\n    - name: Log in to Docker Hub\n      uses: docker/login-action@v1\n      with:\n        username: ${{ secrets.DOCKER_USERNAME }}\n        password: ${{ secrets.DOCKER_PASSWORD }}\n\n    - name: Push Docker image\n      run: |\n        docker push ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }}\n\n  deploy:\n    runs-on: ubuntu-latest\n    needs: build\n\n    steps:\n    - name: Checkout Code\n      uses: actions/checkout@v2\n\n    - name: Deploy to Cloud\n      env:\n        IMAGE_TAG: ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }}\n      run: |\n        # Add your cloud deployment command here\n        # Example: aws ecs update-service --cluster cluster-name --service service-name --force-new-deployment\n",
+        "filename": ".github/workflows/ci-cd.yml",
+        "triggers": [
+          "push",
+          "pull_request",
+          "workflow_dispatch"
+        ],
+        "jobs": [
+          "build",
+          "deploy"
+        ]
+      },
+      "secrets": {
+        "required": [
+          "DOCKER_USERNAME",
+          "DOCKER_PASSWORD"
+        ],
+        "instructions": "Add the required secrets (DOCKER_USERNAME, DOCKER_PASSWORD) to your GitHub repository by navigating to Settings > Secrets and Variables > Actions."
+      },
+      "environmentVariables": {
+        "required": [],
+        "instructions": "No additional environment variables are required for this setup, but ensure your cloud provider's CLI is configured properly in your deployment steps."
+      },
+      "additionalFiles": [],
+      "setupInstructions": [
+        "Ensure that the Docker daemon is running and accessible from GitHub Actions.",
+        "Replace '# Add your cloud deployment command here' with your specific cloud service deployment command."
+      ]
+    },
+    "metadata": {
+      "agent_name": "CI/CD Pipeline Agent",
+      "timestamp": "2023-10-19T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

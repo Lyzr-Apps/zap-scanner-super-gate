@@ -1,0 +1,99 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "devops_architect_manager",
+      "type": "Agent",
+      "label": "DevOps Architect Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6985867bab4bf65a66ad0784"
+    },
+    {
+      "id": "requirement_analysis_agent",
+      "type": "Agent",
+      "label": "Requirement Analysis Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698585d7b90162af337b1e3b"
+    },
+    {
+      "id": "infrastructure_decision_agent",
+      "type": "Agent",
+      "label": "Infrastructure Decision Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698585f32237a2c55706afe9"
+    },
+    {
+      "id": "containerization_agent",
+      "type": "Agent",
+      "label": "Containerization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985860cb90162af337b1e46"
+    },
+    {
+      "id": "cicd_pipeline_agent",
+      "type": "Agent",
+      "label": "CI/CD Pipeline Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69858626e17e33c11eed199c"
+    },
+    {
+      "id": "scaling_reliability_agent",
+      "type": "Agent",
+      "label": "Scaling & Reliability Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69858642b90162af337b1e55"
+    },
+    {
+      "id": "cost_optimization_agent",
+      "type": "Agent",
+      "label": "Cost Optimization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985865ab90162af337b1e5b"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "DevOps Blueprint",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "devops_architect_manager"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "requirement_analysis_agent"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "infrastructure_decision_agent"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "containerization_agent"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "cicd_pipeline_agent"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "scaling_reliability_agent"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "cost_optimization_agent"
+    },
+    {
+      "source": "devops_architect_manager",
+      "target": "output_node"
+    }
+  ]
+}

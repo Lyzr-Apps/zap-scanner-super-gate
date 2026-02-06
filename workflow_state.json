@@ -1,0 +1,70 @@
+{
+  "workflow_name": "AutoInfra DevOps Blueprint Generator",
+  "workflow_type": "manager_subagent",
+  "created_at": "2026-02-06T00:00:00Z",
+  "agents": {
+    "manager": {
+      "agent_id": "6985867bab4bf65a66ad0784",
+      "name": "DevOps Architect Manager",
+      "role": "DevOps Architect & Orchestrator",
+      "node_id": "devops_architect_manager"
+    },
+    "sub_agents": [
+      {
+        "agent_id": "698585d7b90162af337b1e3b",
+        "name": "Requirement Analysis Agent",
+        "role": "DevOps Requirements Analyst",
+        "node_id": "requirement_analysis_agent",
+        "purpose": "requirement_analysis"
+      },
+      {
+        "agent_id": "698585f32237a2c55706afe9",
+        "name": "Infrastructure Decision Agent",
+        "role": "Infrastructure Architect",
+        "node_id": "infrastructure_decision_agent",
+        "purpose": "infrastructure_decisions"
+      },
+      {
+        "agent_id": "6985860cb90162af337b1e46",
+        "name": "Containerization Agent",
+        "role": "Container Specialist",
+        "node_id": "containerization_agent",
+        "purpose": "containerization"
+      },
+      {
+        "agent_id": "69858626e17e33c11eed199c",
+        "name": "CI/CD Pipeline Agent",
+        "role": "CI/CD Pipeline Engineer",
+        "node_id": "cicd_pipeline_agent",
+        "purpose": "cicd_pipeline"
+      },
+      {
+        "agent_id": "69858642b90162af337b1e55",
+        "name": "Scaling & Reliability Agent",
+        "role": "Reliability & Scaling Engineer",
+        "node_id": "scaling_reliability_agent",
+        "purpose": "scaling_reliability"
+      },
+      {
+        "agent_id": "6985865ab90162af337b1e5b",
+        "name": "Cost Optimization Agent",
+        "role": "Cloud Cost Optimization Specialist",
+        "node_id": "cost_optimization_agent",
+        "purpose": "cost_optimization"
+      }
+    ]
+  },
+  "response_schemas": [
+    "requirement_analysis_agent_response.json",
+    "infrastructure_decision_agent_response.json",
+    "containerization_agent_response.json",
+    "ci_cd_pipeline_agent_response.json",
+    "scaling_reliability_agent_response.json",
+    "cost_optimization_agent_response.json",
+    "devops_architect_manager_response.json"
+  ],
+  "status": "ready",
+  "total_agents": 7,
+  "manager_count": 1,
+  "sub_agent_count": 6
+}
