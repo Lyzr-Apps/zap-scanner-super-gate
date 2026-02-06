@@ -1,0 +1,108 @@
+{
+  "agent_name": "Cost Inefficiency Detection Agent",
+  "agent_id": "698590b9e17e33c11eed1a5c",
+  "agent_purpose": "cost_inefficiency_detection",
+  "description": "Identifies cost waste patterns including overprovisioned compute, idle resources, underutilized scaling, serverless opportunities, and storage optimization issues",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "inefficiencies": [
+        {
+          "issue": "string",
+          "category": "string",
+          "reasoning": "string",
+          "currentCost": "string",
+          "severity": "string"
+        }
+      ],
+      "overallAssessment": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "inefficiencies": [
+        {
+          "issue": "3 always-on t3.large instances for low-to-medium traffic (15K users) likely underutilized 70%+ of the time",
+          "category": "Overprovisioned Compute",
+          "reasoning": "The workload does not require constant large instance type capacity, leading to unnecessary costs during low utilization periods.",
+          "currentCost": "High waste",
+          "severity": "High"
+        },
+        {
+          "issue": "Auto-scaling disabled means paying for peak capacity 24/7 even during low-traffic periods",
+          "category": "Underutilized Scaling",
+          "reasoning": "Without auto-scaling, the infrastructure is maintaining unnecessary peak capacity, incurring costs during off-peak hours.",
+          "currentCost": "Medium waste",
+          "severity": "Medium"
+        },
+        {
+          "issue": "db.m5.large RDS for a startup workload is likely oversized - db.t3.medium would handle traffic at 60% lower cost",
+          "category": "Expensive Managed Services",
+          "reasoning": "The current RDS instance is disproportionately large for the given workload, leading to higher than necessary expenses.",
+          "currentCost": "High waste",
+          "severity": "Critical"
+        },
+        {
+          "issue": "S3 standard storage without lifecycle policies - likely storing old logs/backups at premium pricing",
+          "category": "Unoptimized Storage",
+          "reasoning": "Storing infrequently accessed data in standard tier instead of cheaper storage classes is unnecessarily costly.",
+          "currentCost": "Medium waste",
+          "severity": "Medium"
+        }
+      ],
+      "overallAssessment": "The infrastructure is experiencing high to critical cost waste due to overprovisioning, lack of scaling, and inefficient use of storage and managed services."
+    },
+    "metadata": {
+      "agent_name": "Cost Inefficiency Detection Agent",
+      "timestamp": "2023-10-17T15:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:57:08.179275",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "inefficiencies": [
+        {
+          "issue": "3 always-on t3.large instances for low-to-medium traffic (15K users) likely underutilized 70%+ of the time",
+          "category": "Overprovisioned Compute",
+          "reasoning": "The workload does not require constant large instance type capacity, leading to unnecessary costs during low utilization periods.",
+          "currentCost": "High waste",
+          "severity": "High"
+        },
+        {
+          "issue": "Auto-scaling disabled means paying for peak capacity 24/7 even during low-traffic periods",
+          "category": "Underutilized Scaling",
+          "reasoning": "Without auto-scaling, the infrastructure is maintaining unnecessary peak capacity, incurring costs during off-peak hours.",
+          "currentCost": "Medium waste",
+          "severity": "Medium"
+        },
+        {
+          "issue": "db.m5.large RDS for a startup workload is likely oversized - db.t3.medium would handle traffic at 60% lower cost",
+          "category": "Expensive Managed Services",
+          "reasoning": "The current RDS instance is disproportionately large for the given workload, leading to higher than necessary expenses.",
+          "currentCost": "High waste",
+          "severity": "Critical"
+        },
+        {
+          "issue": "S3 standard storage without lifecycle policies - likely storing old logs/backups at premium pricing",
+          "category": "Unoptimized Storage",
+          "reasoning": "Storing infrequently accessed data in standard tier instead of cheaper storage classes is unnecessarily costly.",
+          "currentCost": "Medium waste",
+          "severity": "Medium"
+        }
+      ],
+      "overallAssessment": "The infrastructure is experiencing high to critical cost waste due to overprovisioning, lack of scaling, and inefficient use of storage and managed services."
+    },
+    "metadata": {
+      "agent_name": "Cost Inefficiency Detection Agent",
+      "timestamp": "2023-10-17T15:30:00Z"
+    }
+  }
+}

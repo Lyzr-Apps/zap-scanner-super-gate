@@ -1,0 +1,177 @@
+{
+  "agent_name": "Risk & Performance Impact Agent",
+  "agent_id": "698590ffe5d25ce3f598cb45",
+  "agent_purpose": "risk_performance_impact",
+  "description": "Evaluates availability, latency, scalability, and security impact of optimization recommendations with balanced cost vs stability assessment",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "riskAssessments": [
+        {
+          "optimization": "string",
+          "availabilityImpact": {
+            "assessment": "string",
+            "details": "string"
+          },
+          "latencyImpact": {
+            "assessment": "string",
+            "details": "string"
+          },
+          "scalabilityImpact": {
+            "assessment": "string",
+            "details": "string"
+          },
+          "securityImpact": {
+            "assessment": "string",
+            "details": "string"
+          },
+          "overallRisk": "string",
+          "recommendation": "string"
+        }
+      ],
+      "costVsStabilityBalance": {
+        "summary": "string",
+        "acceptableRisk": "string",
+        "redFlags": [
+          "string"
+        ],
+        "safeBets": [
+          "string"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "riskAssessments": [
+        {
+          "optimization": "Switching to t3.medium instances",
+          "availabilityImpact": {
+            "assessment": "Low impact",
+            "details": "Burstable instances like t3.medium are designed to handle variable workloads and are suitable for production environments."
+          },
+          "latencyImpact": {
+            "assessment": "Low impact",
+            "details": "The burst capability effectively manages spikes without significant latency impacts."
+          },
+          "scalabilityImpact": {
+            "assessment": "Medium impact",
+            "details": "There is a cap on burst credits; prolonged high usage may exhaust credits leading to throttling."
+          },
+          "securityImpact": {
+            "assessment": "Low impact",
+            "details": "No significant security implications when correctly configured within existing security groups."
+          },
+          "overallRisk": "Low",
+          "recommendation": "Accept"
+        },
+        {
+          "optimization": "Using spot instances for stateless backend services",
+          "availabilityImpact": {
+            "assessment": "Medium impact",
+            "details": "Spot instances can be interrupted with little notice. Ensure graceful shutdown and failover strategies are in place."
+          },
+          "latencyImpact": {
+            "assessment": "Low impact",
+            "details": "Under typical operation, latency remains stable unless interrupted."
+          },
+          "scalabilityImpact": {
+            "assessment": "Medium impact",
+            "details": "Spot capacity may vary; having a solid auto-scaling configuration is vital."
+          },
+          "securityImpact": {
+            "assessment": "Medium impact",
+            "details": "Spot instances can be less predictable; ensure robust monitoring and network configurations."
+          },
+          "overallRisk": "Medium",
+          "recommendation": "Proceed with caution"
+        }
+      ],
+      "costVsStabilityBalance": {
+        "summary": "Leveraging t3.medium instances yields stable cost optimizations with minimal risk, while spot instances require careful handling of interruptions to maintain stability.",
+        "acceptableRisk": "Medium risk is acceptable if cost savings are significant and fail-safe measures are adequate.",
+        "redFlags": [
+          "Persistent use of spot instances without proper redundancy could result in downtime."
+        ],
+        "safeBets": [
+          "Implementing t3.medium for workloads with variable demand is a low-risk optimization."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Risk & Performance Impact Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:58:21.639348",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "riskAssessments": [
+        {
+          "optimization": "Switching to t3.medium instances",
+          "availabilityImpact": {
+            "assessment": "Low impact",
+            "details": "Burstable instances like t3.medium are designed to handle variable workloads and are suitable for production environments."
+          },
+          "latencyImpact": {
+            "assessment": "Low impact",
+            "details": "The burst capability effectively manages spikes without significant latency impacts."
+          },
+          "scalabilityImpact": {
+            "assessment": "Medium impact",
+            "details": "There is a cap on burst credits; prolonged high usage may exhaust credits leading to throttling."
+          },
+          "securityImpact": {
+            "assessment": "Low impact",
+            "details": "No significant security implications when correctly configured within existing security groups."
+          },
+          "overallRisk": "Low",
+          "recommendation": "Accept"
+        },
+        {
+          "optimization": "Using spot instances for stateless backend services",
+          "availabilityImpact": {
+            "assessment": "Medium impact",
+            "details": "Spot instances can be interrupted with little notice. Ensure graceful shutdown and failover strategies are in place."
+          },
+          "latencyImpact": {
+            "assessment": "Low impact",
+            "details": "Under typical operation, latency remains stable unless interrupted."
+          },
+          "scalabilityImpact": {
+            "assessment": "Medium impact",
+            "details": "Spot capacity may vary; having a solid auto-scaling configuration is vital."
+          },
+          "securityImpact": {
+            "assessment": "Medium impact",
+            "details": "Spot instances can be less predictable; ensure robust monitoring and network configurations."
+          },
+          "overallRisk": "Medium",
+          "recommendation": "Proceed with caution"
+        }
+      ],
+      "costVsStabilityBalance": {
+        "summary": "Leveraging t3.medium instances yields stable cost optimizations with minimal risk, while spot instances require careful handling of interruptions to maintain stability.",
+        "acceptableRisk": "Medium risk is acceptable if cost savings are significant and fail-safe measures are adequate.",
+        "redFlags": [
+          "Persistent use of spot instances without proper redundancy could result in downtime."
+        ],
+        "safeBets": [
+          "Implementing t3.medium for workloads with variable demand is a low-risk optimization."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Risk & Performance Impact Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  }
+}

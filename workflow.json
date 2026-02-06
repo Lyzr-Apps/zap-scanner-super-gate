@@ -3,96 +3,85 @@
     {
       "id": "input_node",
       "type": "Input",
-      "label": "User Input",
+      "label": "Infrastructure Description",
       "nodeCategory": "input"
     },
     {
-      "id": "devops_architect_manager",
+      "id": "cost_guardian_manager",
       "type": "Agent",
-      "label": "DevOps Architect Manager",
+      "label": "Cost Guardian Manager",
       "nodeCategory": "agent",
-      "agent_id": "6985867bab4bf65a66ad0784"
+      "agent_id": "6985915bab4bf65a66ad0860"
     },
     {
-      "id": "requirement_analysis_agent",
+      "id": "infrastructure_analysis_agent",
       "type": "Agent",
-      "label": "Requirement Analysis Agent",
+      "label": "Infrastructure Analysis Agent",
       "nodeCategory": "agent",
-      "agent_id": "698585d7b90162af337b1e3b"
+      "agent_id": "6985909ac613a65b3c4194a6"
     },
     {
-      "id": "infrastructure_decision_agent",
+      "id": "cost_inefficiency_detection_agent",
       "type": "Agent",
-      "label": "Infrastructure Decision Agent",
+      "label": "Cost Inefficiency Detection Agent",
       "nodeCategory": "agent",
-      "agent_id": "698585f32237a2c55706afe9"
+      "agent_id": "698590b9e17e33c11eed1a5c"
     },
     {
-      "id": "containerization_agent",
+      "id": "optimization_strategy_agent",
       "type": "Agent",
-      "label": "Containerization Agent",
+      "label": "Optimization Strategy Agent",
       "nodeCategory": "agent",
-      "agent_id": "6985860cb90162af337b1e46"
+      "agent_id": "698590db76d4fd436bf4b6cf"
     },
     {
-      "id": "cicd_pipeline_agent",
+      "id": "risk_performance_impact_agent",
       "type": "Agent",
-      "label": "CI/CD Pipeline Agent",
+      "label": "Risk & Performance Impact Agent",
       "nodeCategory": "agent",
-      "agent_id": "69858626e17e33c11eed199c"
+      "agent_id": "698590ffe5d25ce3f598cb45"
     },
     {
-      "id": "scaling_reliability_agent",
+      "id": "cost_blueprint_generator_agent",
       "type": "Agent",
-      "label": "Scaling & Reliability Agent",
+      "label": "Cost Blueprint Generator Agent",
       "nodeCategory": "agent",
-      "agent_id": "69858642b90162af337b1e55"
-    },
-    {
-      "id": "cost_optimization_agent",
-      "type": "Agent",
-      "label": "Cost Optimization Agent",
-      "nodeCategory": "agent",
-      "agent_id": "6985865ab90162af337b1e5b"
+      "agent_id": "6985912dfe576c19864be82c"
     },
     {
       "id": "output_node",
       "type": "Output",
-      "label": "DevOps Blueprint",
+      "label": "Cost Optimization Blueprint",
       "nodeCategory": "end"
     }
   ],
   "edges": [
     {
       "source": "input_node",
-      "target": "devops_architect_manager"
+      "target": "cost_guardian_manager"
     },
     {
-      "source": "devops_architect_manager",
-      "target": "requirement_analysis_agent"
+      "source": "cost_guardian_manager",
+      "target": "infrastructure_analysis_agent"
     },
     {
-      "source": "devops_architect_manager",
-      "target": "infrastructure_decision_agent"
+      "source": "cost_guardian_manager",
+      "target": "cost_inefficiency_detection_agent"
     },
     {
-      "source": "devops_architect_manager",
-      "target": "containerization_agent"
+      "source": "cost_guardian_manager",
+      "target": "optimization_strategy_agent"
     },
     {
-      "source": "devops_architect_manager",
-      "target": "cicd_pipeline_agent"
+      "source": "cost_guardian_manager",
+      "target": "risk_performance_impact_agent"
     },
     {
-      "source": "devops_architect_manager",
-      "target": "scaling_reliability_agent"
+      "source": "cost_guardian_manager",
+      "target": "cost_blueprint_generator_agent"
     },
     {
-      "source": "devops_architect_manager",
-      "target": "cost_optimization_agent"
-    },
-    {
-      "source": "devops_architect_manager",
+      "source": "cost_guardian_manager",
       "target": "output_node"
     }
   ]

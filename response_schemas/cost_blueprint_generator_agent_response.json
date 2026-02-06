@@ -1,0 +1,284 @@
+{
+  "agent_name": "Cost Blueprint Generator Agent",
+  "agent_id": "6985912dfe576c19864be82c",
+  "agent_purpose": "cost_blueprint_generation",
+  "description": "Aggregates all cost analysis outputs into comprehensive blueprint with cost risk score, prioritized actions, and FinOps governance recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "executiveSummary": {
+        "costRiskScore": "number",
+        "scoreReasoning": "string",
+        "overallAssessment": "string",
+        "keyFindings": [
+          "string"
+        ]
+      },
+      "architectureAnalysis": {
+        "cloudProvider": "string",
+        "computeType": "string",
+        "instanceTypes": [
+          "string"
+        ],
+        "database": "string",
+        "storage": "string",
+        "scalingSetup": "string",
+        "trafficExpectations": "string",
+        "region": "string",
+        "availabilityRequirements": "string",
+        "clarifyingQuestions": [
+          "any"
+        ]
+      },
+      "detectedInefficiencies": [
+        {
+          "issue": "string",
+          "category": "string",
+          "reasoning": "string",
+          "currentCost": "string",
+          "severity": "string"
+        }
+      ],
+      "optimizationRecommendations": [
+        {
+          "inefficiency": "string",
+          "recommendation": "string",
+          "alternative": "string",
+          "costReductionReasoning": "string",
+          "performanceTradeoff": "string",
+          "riskLevel": "string",
+          "savingsPotential": "string",
+          "implementationComplexity": "string",
+          "timeframe": "string"
+        }
+      ],
+      "riskAndTradeoffAnalysis": {
+        "riskAssessments": [
+          "string"
+        ],
+        "costVsStabilityBalance": {
+          "summary": "string",
+          "acceptableRisk": "string",
+          "redFlags": [
+            "any"
+          ],
+          "safeBets": [
+            "string"
+          ]
+        }
+      },
+      "priorityActionPlan": [
+        {
+          "priority": "string",
+          "action": "string",
+          "expectedSavings": "string",
+          "effort": "string",
+          "timeline": "string",
+          "risk": "string"
+        }
+      ],
+      "longTermFinOpsGovernance": {
+        "costMonitoring": [
+          "string"
+        ],
+        "governancePolicies": [
+          "string"
+        ],
+        "reservedInstanceStrategy": "string",
+        "taggingStrategy": "string",
+        "budgetAlerts": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "executiveSummary": {
+        "costRiskScore": 6,
+        "scoreReasoning": "While some areas are optimized, there are clear opportunities for cost reduction, particularly in underutilized resources.",
+        "overallAssessment": "The infrastructure shows moderate waste due to overprovisioning and outdated resource types, with potential for significant savings.",
+        "keyFindings": [
+          "Overprovisioned compute instances",
+          "Underutilized storage resources",
+          "Lack of consistent cost monitoring policies"
+        ]
+      },
+      "architectureAnalysis": {
+        "cloudProvider": "AWS",
+        "computeType": "On-demand EC2 Instances",
+        "instanceTypes": [
+          "m5.large",
+          "t3.micro"
+        ],
+        "database": "RDS MySQL",
+        "storage": "EBS General Purpose (SSD)",
+        "scalingSetup": "Auto Scaling enabled but not optimized",
+        "trafficExpectations": "Moderate with peaks during business hours",
+        "region": "us-east-1",
+        "availabilityRequirements": "High availability required",
+        "clarifyingQuestions": []
+      },
+      "detectedInefficiencies": [
+        {
+          "issue": "Overprovisioned compute instances",
+          "category": "Compute",
+          "reasoning": "Instances sized larger than necessary based on usage patterns.",
+          "currentCost": "Medium",
+          "severity": "Significant"
+        }
+      ],
+      "optimizationRecommendations": [
+        {
+          "inefficiency": "Overprovisioned compute instances",
+          "recommendation": "Resize instances to smaller types or switch to spot instances",
+          "alternative": "Implement a more aggressive auto-scaling policy",
+          "costReductionReasoning": "Reducing instance sizes will cut unnecessary spend",
+          "performanceTradeoff": "Minimal if traffic patterns maintain current levels",
+          "riskLevel": "Medium",
+          "savingsPotential": "High",
+          "implementationComplexity": "Medium",
+          "timeframe": "Short-term"
+        }
+      ],
+      "riskAndTradeoffAnalysis": {
+        "riskAssessments": [
+          "Reducing instance sizes may impact performance during unexpected traffic spikes."
+        ],
+        "costVsStabilityBalance": {
+          "summary": "Achieving cost savings while maintaining system availability.",
+          "acceptableRisk": "Medium risk of performance issues during peak load.",
+          "redFlags": [],
+          "safeBets": [
+            "Switching to spot instances provides savings with low upfront cost."
+          ]
+        }
+      },
+      "priorityActionPlan": [
+        {
+          "priority": "High",
+          "action": "Resize overprovisioned instances",
+          "expectedSavings": "High",
+          "effort": "Medium",
+          "timeline": "Immediate",
+          "risk": "Medium"
+        }
+      ],
+      "longTermFinOpsGovernance": {
+        "costMonitoring": [
+          "Implement monthly cost review meetings",
+          "Use AWS Cost Explorer for trend analysis"
+        ],
+        "governancePolicies": [
+          "Establish instance sizing guidelines",
+          "Regularly review reserved instance utilization"
+        ],
+        "reservedInstanceStrategy": "Consider 1-year RI for stable workloads",
+        "taggingStrategy": "Implement mandatory tagging for all resources to improve allocation accuracy",
+        "budgetAlerts": "Set budget alerts at 80% and 95% of projected budget to prompt early intervention"
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Blueprint Generator Agent",
+      "timestamp": "2023-11-05T13:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:59:15.042672",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "executiveSummary": {
+        "costRiskScore": 6,
+        "scoreReasoning": "While some areas are optimized, there are clear opportunities for cost reduction, particularly in underutilized resources.",
+        "overallAssessment": "The infrastructure shows moderate waste due to overprovisioning and outdated resource types, with potential for significant savings.",
+        "keyFindings": [
+          "Overprovisioned compute instances",
+          "Underutilized storage resources",
+          "Lack of consistent cost monitoring policies"
+        ]
+      },
+      "architectureAnalysis": {
+        "cloudProvider": "AWS",
+        "computeType": "On-demand EC2 Instances",
+        "instanceTypes": [
+          "m5.large",
+          "t3.micro"
+        ],
+        "database": "RDS MySQL",
+        "storage": "EBS General Purpose (SSD)",
+        "scalingSetup": "Auto Scaling enabled but not optimized",
+        "trafficExpectations": "Moderate with peaks during business hours",
+        "region": "us-east-1",
+        "availabilityRequirements": "High availability required",
+        "clarifyingQuestions": []
+      },
+      "detectedInefficiencies": [
+        {
+          "issue": "Overprovisioned compute instances",
+          "category": "Compute",
+          "reasoning": "Instances sized larger than necessary based on usage patterns.",
+          "currentCost": "Medium",
+          "severity": "Significant"
+        }
+      ],
+      "optimizationRecommendations": [
+        {
+          "inefficiency": "Overprovisioned compute instances",
+          "recommendation": "Resize instances to smaller types or switch to spot instances",
+          "alternative": "Implement a more aggressive auto-scaling policy",
+          "costReductionReasoning": "Reducing instance sizes will cut unnecessary spend",
+          "performanceTradeoff": "Minimal if traffic patterns maintain current levels",
+          "riskLevel": "Medium",
+          "savingsPotential": "High",
+          "implementationComplexity": "Medium",
+          "timeframe": "Short-term"
+        }
+      ],
+      "riskAndTradeoffAnalysis": {
+        "riskAssessments": [
+          "Reducing instance sizes may impact performance during unexpected traffic spikes."
+        ],
+        "costVsStabilityBalance": {
+          "summary": "Achieving cost savings while maintaining system availability.",
+          "acceptableRisk": "Medium risk of performance issues during peak load.",
+          "redFlags": [],
+          "safeBets": [
+            "Switching to spot instances provides savings with low upfront cost."
+          ]
+        }
+      },
+      "priorityActionPlan": [
+        {
+          "priority": "High",
+          "action": "Resize overprovisioned instances",
+          "expectedSavings": "High",
+          "effort": "Medium",
+          "timeline": "Immediate",
+          "risk": "Medium"
+        }
+      ],
+      "longTermFinOpsGovernance": {
+        "costMonitoring": [
+          "Implement monthly cost review meetings",
+          "Use AWS Cost Explorer for trend analysis"
+        ],
+        "governancePolicies": [
+          "Establish instance sizing guidelines",
+          "Regularly review reserved instance utilization"
+        ],
+        "reservedInstanceStrategy": "Consider 1-year RI for stable workloads",
+        "taggingStrategy": "Implement mandatory tagging for all resources to improve allocation accuracy",
+        "budgetAlerts": "Set budget alerts at 80% and 95% of projected budget to prompt early intervention"
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Blueprint Generator Agent",
+      "timestamp": "2023-11-05T13:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "agent_name": "Infrastructure Analysis Agent",
+  "agent_id": "6985909ac613a65b3c4194a6",
+  "agent_purpose": "infrastructure_analysis",
+  "description": "Extracts and structures infrastructure configuration details including cloud provider, compute resources, databases, storage, scaling setup, and identifies missing critical information",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "cloudProvider": "string",
+      "computeType": "string",
+      "instanceTypes": [
+        "string"
+      ],
+      "database": "string",
+      "storage": "string",
+      "scalingSetup": "string",
+      "trafficExpectations": "string",
+      "region": "string",
+      "availabilityRequirements": "string",
+      "clarifyingQuestions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "cloudProvider": "Unknown",
+      "computeType": "Unknown",
+      "instanceTypes": [
+        "Unknown"
+      ],
+      "database": "Unknown",
+      "storage": "Unknown",
+      "scalingSetup": "Unknown",
+      "trafficExpectations": "Unknown",
+      "region": "Unknown",
+      "availabilityRequirements": "Unknown",
+      "clarifyingQuestions": [
+        "What cloud provider are you using for your infrastructure?",
+        "Can you specify the types and sizes of instances or VMs you are using?",
+        "What are your traffic expectations in terms of monthly users or requests per second?"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Infrastructure Analysis Agent",
+      "timestamp": "2023-10-05T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:56:34.377548",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "cloudProvider": "Unknown",
+      "computeType": "Unknown",
+      "instanceTypes": [
+        "Unknown"
+      ],
+      "database": "Unknown",
+      "storage": "Unknown",
+      "scalingSetup": "Unknown",
+      "trafficExpectations": "Unknown",
+      "region": "Unknown",
+      "availabilityRequirements": "Unknown",
+      "clarifyingQuestions": [
+        "What cloud provider are you using for your infrastructure?",
+        "Can you specify the types and sizes of instances or VMs you are using?",
+        "What are your traffic expectations in terms of monthly users or requests per second?"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Infrastructure Analysis Agent",
+      "timestamp": "2023-10-05T12:00:00Z"
+    }
+  }
+}

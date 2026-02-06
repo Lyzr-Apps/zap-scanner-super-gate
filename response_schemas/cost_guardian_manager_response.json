@@ -1,0 +1,151 @@
+{
+  "agent_name": "Cost Guardian Manager",
+  "agent_id": "6985915bab4bf65a66ad0860",
+  "agent_purpose": "cost_guardian_manager",
+  "description": "Manager agent coordinating all cost analysis sub-agents and delivering unified cost optimization blueprint with executive summary, recommendations, and governance",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "costOptimizationBlueprint": {
+        "executiveSummary": {
+          "costRiskScore": "string",
+          "scoreReasoning": "string",
+          "overallAssessment": "string",
+          "keyFindings": [
+            "string"
+          ]
+        },
+        "architectureAnalysis": {
+          "ec2Instances": [
+            {
+              "type": "string",
+              "quantity": "number",
+              "utilization": "string"
+            }
+          ],
+          "database": {
+            "type": "string",
+            "utilization": "string"
+          },
+          "storage": {
+            "type": "string",
+            "utilization": "string"
+          }
+        },
+        "detectedInefficiencies": [
+          "string"
+        ],
+        "optimizationRecommendations": [
+          "string"
+        ],
+        "riskAndTradeoffAnalysis": {
+          "ec2Optimization": {
+            "risk": "string",
+            "impact": "string"
+          },
+          "storageOptimization": {
+            "risk": "string",
+            "impact": "string"
+          }
+        },
+        "priorityActionPlan": [
+          "string"
+        ],
+        "longTermFinOpsGovernance": {
+          "monitoring": "string",
+          "reviewFrequency": "string",
+          "resourceOptimizationPolicy": "string"
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_executed": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "costOptimizationBlueprint": {
+        "executiveSummary": {
+          "costRiskScore": "High",
+          "scoreReasoning": "Continuous running of underutilized resources and lack of auto-scaling",
+          "overallAssessment": "Significant cost savings opportunities identified",
+          "keyFindings": [
+            "Underutilized EC2 instances",
+            "Inefficient storage management",
+            "Disabled auto-scaling"
+          ]
+        },
+        "architectureAnalysis": {
+          "ec2Instances": [
+            {
+              "type": "t3.large",
+              "quantity": 3,
+              "utilization": "Low"
+            }
+          ],
+          "database": {
+            "type": "db.m5.large",
+            "utilization": "Medium"
+          },
+          "storage": {
+            "type": "S3 standard",
+            "utilization": "High"
+          }
+        },
+        "detectedInefficiencies": [
+          "Running non-stop EC2 instances with low usage",
+          "Standard S3 storage class used for all data",
+          "Auto-scaling features turned off"
+        ],
+        "optimizationRecommendations": [
+          "Schedule shutdown for non-peak hours for EC2 instances",
+          "Evaluate and use S3 Intelligent-Tiering",
+          "Enable auto-scaling for handling peak loads efficiently"
+        ],
+        "riskAndTradeoffAnalysis": {
+          "ec2Optimization": {
+            "risk": "Low",
+            "impact": "Resource availability during peak"
+          },
+          "storageOptimization": {
+            "risk": "Medium",
+            "impact": "Latency for data retrieval"
+          }
+        },
+        "priorityActionPlan": [
+          "Finalize schedule for EC2 instance shutdown",
+          "Transition applicable data to S3 Intelligent-Tiering",
+          "Enable and configure auto-scaling with thresholds"
+        ],
+        "longTermFinOpsGovernance": {
+          "monitoring": "Implement CloudWatch alerts",
+          "reviewFrequency": "Monthly cost assessment sessions",
+          "resourceOptimizationPolicy": "Establish usage thresholds for resources"
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Cost Guardian Manager",
+      "timestamp": "2023-10-24T12:00:00Z",
+      "sub_agents_executed": [
+        "Infrastructure Analysis Agent",
+        "Cost Inefficiency Detection Agent",
+        "Optimization Strategy Agent",
+        "Risk & Performance Impact Agent",
+        "Cost Blueprint Generator Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T07:02:32.545317",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "The comprehensive cost optimization blueprint for your AWS infrastructure has been generated and saved as an artifact. Here are the key highlights from the report:\n\n### Executive Summary\n- **Cost Risk Score**: 6\n- **Overall Assessment**: The infrastructure demonstrates room for cost improvement through rightsizing and architectural adjustments, suitable for a budget-sensitive startup.\n- **Key Findings**:\n  - Overprovisioned compute resources (always-on EC2 instances) for traffic volume.\n  - Underutilized RDS instance which may not need current capacity.\n  - Disabled auto-scaling leads to unnecessary cost during low traffic periods.\n  - Use of standard S3 storage where infrequent storage could align better with access patterns.\n\n### Architecture Analysis\n- **Cloud Provider**: AWS\n- **Compute Type**: EC2\n- **Instance Types**: t3.large\n- **Database**: PostgreSQL RDS db.m5.large\n- **Storage**: S3 standard\n- **Scaling Setup**: Disabled\n- **Traffic Expectations**: Low-to-medium\n- **Region**: Single region deployment\n\n### Optimization Recommendations\n1. **Implement EC2 auto-scaling** - High savings potential with medium effort and low risk.\n2. **Evaluate and resize RDS instance** - Medium savings potential with medium effort and risk.\n3. **Transition data to S3 Infrequent Access** - Low savings potential with immediate implementation and low risk.\n\n### Risk and Tradeoff Analysis\n- Balanced approach needed to mitigate risks of cost-driven scaling adjustments.\n- **Safe Bets**: Implementing auto-scaling for EC2 instances and S3 usage tiering.\n- **Red Flags**: Incorrect RDS downsizing could impair performance.\n\n### Priority Action Plan\n- **High Priority**: Implement EC2 auto-scaling.\n- **Medium Priority**: Evaluate and resize RDS instance.\n- **Low Priority**: Transition data to S3 Infrequent Access.\n\nYou can access the full detailed report in the saved artifact [here](#)."
+  },
+  "test_passed": false
+}

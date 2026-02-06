@@ -1,0 +1,100 @@
+{
+  "agent_name": "Optimization Strategy Agent",
+  "agent_id": "698590db76d4fd436bf4b6cf",
+  "agent_purpose": "optimization_strategy",
+  "description": "Provides specific cost optimization recommendations for each inefficiency including alternatives, cost reduction reasoning, performance trade-offs, and risk assessment",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "recommendations": [
+        {
+          "inefficiency": "string",
+          "recommendation": "string",
+          "alternative": "string",
+          "costReductionReasoning": "string",
+          "performanceTradeoff": "string",
+          "riskLevel": "string",
+          "savingsPotential": "string",
+          "implementationComplexity": "string",
+          "timeframe": "string"
+        }
+      ],
+      "overallStrategy": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "recommendations": [
+        {
+          "inefficiency": "Over-provisioning of compute resources",
+          "recommendation": "Right-size instances for compute resources",
+          "alternative": "Use smaller instance types such as t3.small or t4g.small for less intensive workloads",
+          "costReductionReasoning": "Smaller instance types are cheaper and can handle less intensive applications without overpaying for resources that are not used.",
+          "performanceTradeoff": "Potential minor latency increase if the instance becomes under-provisioned during peak loads.",
+          "riskLevel": "Medium",
+          "savingsPotential": "Medium",
+          "implementationComplexity": "Low",
+          "timeframe": "Immediate"
+        },
+        {
+          "inefficiency": "High database costs with low utilization",
+          "recommendation": "Implement serverless database options",
+          "alternative": "Shift to Amazon Aurora Serverless for variable workloads",
+          "costReductionReasoning": "Serverless pricing is based on actual usage rather than provisioned capacity, reducing costs when demand is low.",
+          "performanceTradeoff": "May experience a cold start latency during periods of no activity.",
+          "riskLevel": "Medium",
+          "savingsPotential": "High",
+          "implementationComplexity": "Medium",
+          "timeframe": "Short-term (1-4 weeks)"
+        }
+      ],
+      "overallStrategy": "Focus on transitioning to cost-effective, usage-based pricing models for compute and database resources to optimize cloud spending."
+    },
+    "metadata": {
+      "agent_name": "Optimization Strategy Agent",
+      "timestamp": "2023-11-03T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T06:57:43.030492",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "recommendations": [
+        {
+          "inefficiency": "Over-provisioning of compute resources",
+          "recommendation": "Right-size instances for compute resources",
+          "alternative": "Use smaller instance types such as t3.small or t4g.small for less intensive workloads",
+          "costReductionReasoning": "Smaller instance types are cheaper and can handle less intensive applications without overpaying for resources that are not used.",
+          "performanceTradeoff": "Potential minor latency increase if the instance becomes under-provisioned during peak loads.",
+          "riskLevel": "Medium",
+          "savingsPotential": "Medium",
+          "implementationComplexity": "Low",
+          "timeframe": "Immediate"
+        },
+        {
+          "inefficiency": "High database costs with low utilization",
+          "recommendation": "Implement serverless database options",
+          "alternative": "Shift to Amazon Aurora Serverless for variable workloads",
+          "costReductionReasoning": "Serverless pricing is based on actual usage rather than provisioned capacity, reducing costs when demand is low.",
+          "performanceTradeoff": "May experience a cold start latency during periods of no activity.",
+          "riskLevel": "Medium",
+          "savingsPotential": "High",
+          "implementationComplexity": "Medium",
+          "timeframe": "Short-term (1-4 weeks)"
+        }
+      ],
+      "overallStrategy": "Focus on transitioning to cost-effective, usage-based pricing models for compute and database resources to optimize cloud spending."
+    },
+    "metadata": {
+      "agent_name": "Optimization Strategy Agent",
+      "timestamp": "2023-11-03T12:00:00Z"
+    }
+  }
+}
